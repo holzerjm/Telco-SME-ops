@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telco SME Growth Playbook | Red Hat Executive Sponsors</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CSS CUSTOM PROPERTIES — Red Hat Brand
+   ============================================ */
+:root {
+  --rh-red: #EE0000;
+  --rh-red-dark: #A30000;
+  --rh-red-light: #FF4D4D;
+  --rh-black: #151515;
+  --rh-gray-900: #1a1a1a;
+  --rh-gray-700: #3C3F42;
+  --rh-gray-500: #6A6E73;
+  --rh-gray-300: #D2D2D2;
+  --rh-gray-100: #F2F2F2;
+  --rh-white: #FFFFFF;
+  --rh-blue: #0066CC;
+  --rh-teal: #009596;
+  --rh-gold: #F0AB00;
+  --rh-orange: #EC7A08;
+  --rh-purple: #5E40BE;
+  --rh-green: #3E8635;
+  --font-display: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.2);
+  --radius: 8px;
+  --radius-lg: 16px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-text);
+  color: var(--rh-black);
+  background: var(--rh-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, h5 { font-family: var(--font-display); line-height: 1.2; }
+a { color: var(--rh-blue); text-decoration: none; }
+img { max-width: 100%; }
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 80px 0; }
+.section-dark { background: var(--rh-black); color: var(--rh-white); }
+.section-gray { background: var(--rh-gray-100); }
+.section-red { background: var(--rh-red); color: var(--rh-white); }
+.text-center { text-align: center; }
+.text-red { color: var(--rh-red); }
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ============================================
+   TOP NAV
+   ============================================ */
+.topnav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(21, 21, 21, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--rh-red);
+  transition: var(--transition);
+}
+.topnav .container {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.topnav-logo {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--rh-white);
+}
+.topnav-logo svg { height: 36px; width: auto; }
+.topnav-links { display: flex; gap: 4px; }
+.topnav-links a {
+  color: var(--rh-gray-300); font-size: 0.85rem; font-weight: 500;
+  padding: 8px 14px; border-radius: var(--radius);
+  transition: var(--transition);
+  font-family: var(--font-text);
+}
+.topnav-links a:hover, .topnav-links a.active {
+  color: var(--rh-white); background: rgba(238,0,0,0.15);
+}
+.nav-toggle {
+  display: none; background: none; border: none;
+  color: var(--rh-white); font-size: 1.5rem; cursor: pointer;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--rh-black) 0%, #2a0a0a 50%, var(--rh-black) 100%);
+  position: relative; overflow: hidden; padding-top: 64px;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(238,0,0,0.15) 0%, transparent 60%),
+              radial-gradient(circle at 70% 80%, rgba(238,0,0,0.08) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; padding: 40px 24px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(238,0,0,0.15); border: 1px solid rgba(238,0,0,0.3);
+  color: var(--rh-red-light); font-family: var(--font-text);
+  font-size: 0.85rem; font-weight: 600; padding: 8px 20px;
+  border-radius: 100px; margin-bottom: 24px; letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.hero-badge .dot { width: 8px; height: 8px; background: var(--rh-red); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900;
+  color: var(--rh-white); margin-bottom: 20px;
+}
+.hero h1 span { color: var(--rh-red); }
+.hero-sub {
+  font-size: 1.2rem; color: var(--rh-gray-300);
+  max-width: 700px; margin: 0 auto 40px;
+}
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-top: 48px;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg); padding: 28px 20px;
+  transition: var(--transition);
+}
+.hero-stat:hover { background: rgba(238,0,0,0.08); border-color: rgba(238,0,0,0.2); transform: translateY(-4px); }
+.hero-stat .number {
+  font-family: var(--font-display); font-size: 2.8rem; font-weight: 900;
+  color: var(--rh-red); display: block;
+}
+.hero-stat .label { color: var(--rh-gray-300); font-size: 0.9rem; margin-top: 4px; }
+.scroll-indicator {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--rh-gray-500); font-size: 0.8rem; animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ============================================
+   SECTION HEADERS
+   ============================================ */
+.section-header { margin-bottom: 48px; }
+.section-header .overline {
+  font-family: var(--font-text); font-size: 0.85rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px; color: var(--rh-red);
+  margin-bottom: 12px;
+}
+.section-header h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; margin-bottom: 16px; }
+.section-header p { font-size: 1.1rem; color: var(--rh-gray-500); max-width: 700px; }
+.section-header.center { text-align: center; }
+.section-header.center p { margin: 0 auto; }
+.section-dark .section-header p { color: var(--rh-gray-300); }
+
+/* ============================================
+   THE OPPORTUNITY — Animated Counters
+   ============================================ */
+.opportunity-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
+}
+.opp-card {
+  background: var(--rh-white); border-radius: var(--radius-lg);
+  padding: 32px; border: 1px solid var(--rh-gray-300);
+  transition: var(--transition); position: relative; overflow: hidden;
+  cursor: default;
+}
+.opp-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--rh-red); transform: scaleX(0); transition: transform 0.4s ease;
+  transform-origin: left;
+}
+.opp-card:hover::before { transform: scaleX(1); }
+.opp-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.opp-card .icon {
+  width: 48px; height: 48px; border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 16px;
+}
+.opp-card .icon.red { background: rgba(238,0,0,0.1); color: var(--rh-red); }
+.opp-card .icon.teal { background: rgba(0,149,150,0.1); color: var(--rh-teal); }
+.opp-card .icon.gold { background: rgba(240,171,0,0.1); color: var(--rh-gold); }
+.opp-card .icon.purple { background: rgba(94,64,190,0.1); color: var(--rh-purple); }
+.opp-card h3 { font-size: 2.2rem; font-weight: 900; margin-bottom: 4px; }
+.opp-card h3 .unit { font-size: 1rem; font-weight: 600; color: var(--rh-gray-500); }
+.opp-card p { color: var(--rh-gray-500); font-size: 0.95rem; }
+
+/* ============================================
+   GAP ANALYSIS — Interactive Charts
+   ============================================ */
+.gap-intro { font-size: 1.05rem; color: var(--rh-gray-500); max-width: 700px; margin-bottom: 40px; }
+.gap-chart-area { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.gap-chart {
+  background: var(--rh-white); border-radius: var(--radius-lg);
+  padding: 32px; border: 1px solid var(--rh-gray-300);
+}
+.gap-chart h3 {
+  font-size: 1.1rem; font-weight: 700; margin-bottom: 24px;
+  display: flex; align-items: center; gap: 10px;
+}
+.gap-chart h3 .tag {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 100px;
+}
+.tag-sme { background: rgba(0,102,204,0.1); color: var(--rh-blue); }
+.tag-csp { background: rgba(238,0,0,0.1); color: var(--rh-red); }
+.bar-group { margin-bottom: 20px; }
+.bar-label { font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; color: var(--rh-gray-700); }
+.bar-track {
+  height: 32px; background: var(--rh-gray-100); border-radius: 6px;
+  overflow: hidden; position: relative;
+}
+.bar-fill {
+  height: 100%; border-radius: 6px; display: flex; align-items: center;
+  padding-left: 12px; font-size: 0.8rem; font-weight: 700; color: white;
+  width: 0; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.bar-fill.blue { background: linear-gradient(90deg, var(--rh-blue), #3399FF); }
+.bar-fill.red { background: linear-gradient(90deg, var(--rh-red), var(--rh-red-light)); }
+
+/* ============================================
+   3 IMPERATIVES — Interactive Tabs
+   ============================================ */
+.imperatives-tabs {
+  display: flex; gap: 4px; margin-bottom: 32px; flex-wrap: wrap;
+}
+.imp-tab {
+  flex: 1; min-width: 200px; padding: 16px 20px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius); cursor: pointer;
+  transition: var(--transition); text-align: left;
+  font-family: var(--font-text); color: var(--rh-gray-300); font-size: 0.9rem;
+}
+.imp-tab .tab-num {
+  font-family: var(--font-display); font-size: 1.8rem; font-weight: 900;
+  color: var(--rh-gray-500); display: block; margin-bottom: 4px;
+  transition: var(--transition);
+}
+.imp-tab:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); }
+.imp-tab.active {
+  background: rgba(238,0,0,0.15); border-color: var(--rh-red);
+  color: var(--rh-white);
+}
+.imp-tab.active .tab-num { color: var(--rh-red); }
+.imp-panel {
+  display: none; animation: fadeSlideIn 0.4s ease;
+}
+.imp-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.imp-panel-main {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg); padding: 36px;
+}
+.imp-panel-main h3 { font-size: 1.5rem; font-weight: 700; color: var(--rh-white); margin-bottom: 16px; }
+.imp-panel-main p { color: var(--rh-gray-300); margin-bottom: 20px; line-height: 1.7; }
+.imp-panel-sidebar { display: flex; flex-direction: column; gap: 16px; }
+.imp-insight-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius); padding: 20px; transition: var(--transition);
+}
+.imp-insight-card:hover { background: rgba(238,0,0,0.06); border-color: rgba(238,0,0,0.2); }
+.imp-insight-card .insight-stat {
+  font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; color: var(--rh-red);
+}
+.imp-insight-card .insight-text { color: var(--rh-gray-300); font-size: 0.9rem; margin-top: 4px; }
+
+/* Key findings list */
+.key-findings { list-style: none; padding: 0; }
+.key-findings li {
+  padding: 10px 0 10px 28px; position: relative;
+  color: var(--rh-gray-300); font-size: 0.95rem;
+}
+.key-findings li::before {
+  content: ''; position: absolute; left: 0; top: 18px;
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid var(--rh-red); background: transparent;
+}
+
+/* ============================================
+   CONVERSATION STARTERS — Flip Cards
+   ============================================ */
+.convo-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+}
+.convo-card {
+  height: 320px; perspective: 1000px; cursor: pointer;
+}
+.convo-card-inner {
+  width: 100%; height: 100%; position: relative;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.convo-card.flipped .convo-card-inner { transform: rotateY(180deg); }
+.convo-front, .convo-back {
+  position: absolute; inset: 0; border-radius: var(--radius-lg);
+  backface-visibility: hidden; padding: 32px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.convo-front {
+  background: var(--rh-white); border: 2px solid var(--rh-gray-300);
+}
+.convo-front:hover { border-color: var(--rh-red); }
+.convo-front .convo-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(238,0,0,0.08); color: var(--rh-red);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+}
+.convo-front h3 { font-size: 1.2rem; font-weight: 700; }
+.convo-front .flip-hint {
+  font-size: 0.8rem; color: var(--rh-gray-500);
+  display: flex; align-items: center; gap: 6px;
+}
+.convo-back {
+  background: linear-gradient(135deg, var(--rh-red), var(--rh-red-dark));
+  color: var(--rh-white); transform: rotateY(180deg);
+}
+.convo-back h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; }
+.convo-back p { font-size: 1rem; line-height: 1.7; }
+.convo-back .back-hint { font-size: 0.8rem; opacity: 0.7; }
+
+/* ============================================
+   QUIZ SECTION
+   ============================================ */
+.quiz-container {
+  max-width: 800px; margin: 0 auto;
+  background: var(--rh-white); border-radius: var(--radius-lg);
+  padding: 48px; box-shadow: var(--shadow-lg); border: 1px solid var(--rh-gray-300);
+}
+.quiz-progress {
+  display: flex; gap: 6px; margin-bottom: 32px;
+}
+.quiz-dot {
+  flex: 1; height: 4px; border-radius: 2px; background: var(--rh-gray-300);
+  transition: var(--transition);
+}
+.quiz-dot.done { background: var(--rh-green); }
+.quiz-dot.current { background: var(--rh-red); }
+.quiz-question-num {
+  font-family: var(--font-display); font-size: 0.85rem; font-weight: 700;
+  color: var(--rh-red); text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.quiz-question {
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+  margin-bottom: 28px;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 12px; }
+.quiz-option {
+  padding: 16px 20px; border: 2px solid var(--rh-gray-300);
+  border-radius: var(--radius); cursor: pointer;
+  transition: var(--transition); font-family: var(--font-text);
+  font-size: 0.95rem; background: var(--rh-white);
+  display: flex; align-items: center; gap: 12px;
+}
+.quiz-option:hover { border-color: var(--rh-blue); background: rgba(0,102,204,0.03); }
+.quiz-option.selected { border-color: var(--rh-blue); background: rgba(0,102,204,0.06); }
+.quiz-option.correct { border-color: var(--rh-green); background: rgba(62,134,53,0.08); }
+.quiz-option.wrong { border-color: var(--rh-red); background: rgba(238,0,0,0.05); }
+.quiz-option .opt-letter {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--rh-gray-100); display: flex; align-items: center;
+  justify-content: center; font-weight: 700; font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.quiz-option.correct .opt-letter { background: var(--rh-green); color: white; }
+.quiz-option.wrong .opt-letter { background: var(--rh-red); color: white; }
+.quiz-feedback {
+  margin-top: 20px; padding: 16px 20px; border-radius: var(--radius);
+  font-size: 0.95rem; display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct { background: rgba(62,134,53,0.08); border-left: 4px solid var(--rh-green); }
+.quiz-feedback.wrong { background: rgba(238,0,0,0.05); border-left: 4px solid var(--rh-red); }
+.quiz-btn {
+  margin-top: 24px; padding: 12px 32px;
+  background: var(--rh-red); color: white; border: none;
+  border-radius: var(--radius); font-family: var(--font-text);
+  font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  transition: var(--transition); display: none;
+}
+.quiz-btn:hover { background: var(--rh-red-dark); }
+.quiz-btn.show { display: inline-flex; }
+.quiz-results { text-align: center; display: none; }
+.quiz-results.show { display: block; }
+.quiz-results .score {
+  font-family: var(--font-display); font-size: 4rem; font-weight: 900;
+  color: var(--rh-red);
+}
+.quiz-results .score-text { font-size: 1.1rem; color: var(--rh-gray-500); margin-bottom: 24px; }
+
+/* ============================================
+   RED HAT VALUE PROP
+   ============================================ */
+.value-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+}
+.value-card {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg); padding: 32px;
+  transition: var(--transition);
+}
+.value-card:hover {
+  background: rgba(255,255,255,0.1); transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+.value-card .v-icon {
+  width: 48px; height: 48px; border-radius: var(--radius);
+  background: rgba(238,0,0,0.15); color: var(--rh-red);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; margin-bottom: 16px;
+}
+.value-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+.value-card p { color: var(--rh-gray-300); font-size: 0.9rem; line-height: 1.6; }
+
+/* ============================================
+   SOURCE BAR
+   ============================================ */
+.source-bar {
+  background: var(--rh-gray-900); color: var(--rh-gray-500);
+  padding: 24px 0; font-size: 0.85rem; text-align: center;
+}
+.source-bar a { color: var(--rh-gray-300); }
+
+/* ============================================
+   FLOATING CTA
+   ============================================ */
+.floating-cta {
+  position: fixed; bottom: 24px; right: 24px; z-index: 999;
+  background: var(--rh-red); color: white;
+  padding: 14px 24px; border-radius: 100px;
+  font-family: var(--font-text); font-weight: 600; font-size: 0.9rem;
+  box-shadow: var(--shadow-xl); cursor: pointer;
+  transition: var(--transition); display: flex; align-items: center; gap: 8px;
+  opacity: 0; transform: translateY(20px); pointer-events: none;
+}
+.floating-cta.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.floating-cta:hover { background: var(--rh-red-dark); transform: translateY(-2px); }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .hero-stats { grid-template-columns: 1fr; gap: 16px; }
+  .gap-chart-area { grid-template-columns: 1fr; }
+  .imp-panel.active { grid-template-columns: 1fr; }
+  .topnav-links { display: none; }
+  .nav-toggle { display: block; }
+  .topnav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 64px; left: 0; right: 0;
+    background: var(--rh-black); padding: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+}
+@media (max-width: 600px) {
+  .section { padding: 48px 0; }
+  .quiz-container { padding: 28px 20px; }
+  .convo-card { height: 360px; }
+  .imp-tab { min-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== TOP NAV ========== -->
+<nav class="topnav" id="topnav">
+  <div class="container">
+    <div class="topnav-logo">
+      <svg viewBox="0 0 613 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M127.5 57.5c0 31.8-25.8 57.5-57.5 57.5S12.5 89.3 12.5 57.5 38.2 0 70 0s57.5 25.8 57.5 57.5" fill="#EE0000"/>
+        <path d="M87.5 41.2c0-5-6-9.5-17.5-9.5s-17.5 4.5-17.5 9.5c0 8 10 10 17.5 12.5 15 5 22.5 10 22.5 22.5 0 15-12.5 22.5-25 22.5S45 91.2 42.5 83.7h12.5c1.5 4 7 7.5 15 7.5s12.5-3.5 12.5-9.5c0-7-7.5-9.5-17.5-12.5-12.5-3.8-22.5-8-22.5-22.5 0-13.5 12.5-21 25-21 12 0 22 5 24 15H79c-1.5-4.5-6-6.5-12.5-6.5" fill="#fff"/>
+      </svg>
+      Telco SME Playbook
+    </div>
+    <button class="nav-toggle" onclick="document.querySelector('.topnav-links').classList.toggle('open')">&#9776;</button>
+    <div class="topnav-links">
+      <a href="#opportunity">Opportunity</a>
+      <a href="#gap">The Gap</a>
+      <a href="#imperatives">Imperatives</a>
+      <a href="#conversations">Talk Tracks</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#redhat">Red Hat</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> IBM IBV + GSMA Intelligence Report &bull; Feb 2025</div>
+    <h1>From Connectivity Provider<br>to <span>Growth Partner</span></h1>
+    <p class="hero-sub">Telcos are sitting on a massive, under-monetized SME opportunity. Here's how Red Hat helps them seize it.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="number" data-target="1.1" data-suffix="T" data-decimals="1">$0</span>
+        <span class="label">SME IT spend by 2030</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number" data-target="90" data-suffix="%" data-decimals="0">0</span>
+        <span class="label">of all firms are SMEs</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number" data-target="34" data-suffix="%" data-decimals="0">0</span>
+        <span class="label">more SMEs will pay for turnkey bundles</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    Scroll to explore &#8595;
+  </div>
+</section>
+
+<!-- ========== THE OPPORTUNITY ========== -->
+<section class="section section-gray" id="opportunity">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="overline">The Opportunity</div>
+      <h2>SMEs Are Ready to Buy &mdash; But Telcos Aren't Selling</h2>
+      <p>SMEs trust their telco providers, but that trust isn't translating into expanded digital service adoption. The market is wide open.</p>
+    </div>
+    <div class="opportunity-grid">
+      <div class="opp-card fade-in">
+        <div class="icon red">&#9889;</div>
+        <h3>$1.1 <span class="unit">Trillion</span></h3>
+        <p>Projected SME IT spending by 2030 &mdash; a massive addressable market for CSPs who evolve beyond connectivity.</p>
+      </div>
+      <div class="opp-card fade-in">
+        <div class="icon teal">&#128274;</div>
+        <h3>82<span class="unit">%</span></h3>
+        <p>of SMEs experienced a cyberattack in the past year, yet they turn to IT/cloud providers 2x more than telcos for security.</p>
+      </div>
+      <div class="opp-card fade-in">
+        <div class="icon gold">&#128200;</div>
+        <h3>34<span class="unit">% more</span></h3>
+        <p>SMEs would pay 34% more per month for turnkey digital bundles that reduce manual effort and drive business outcomes.</p>
+      </div>
+      <div class="opp-card fade-in">
+        <div class="icon purple">&#129302;</div>
+        <h3>83<span class="unit">%</span></h3>
+        <p>of SMEs want AI-enabled assurance capabilities &mdash; proactive, predictive service management from their telco provider.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GAP ANALYSIS ========== -->
+<section class="section" id="gap">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="overline">The Misalignment</div>
+      <h2>Mind the Gap: What SMEs Want vs. What CSPs Prioritize</h2>
+      <p>There's a critical disconnect between what SMEs value most and what telcos are focused on delivering.</p>
+    </div>
+    <div class="gap-chart-area fade-in">
+      <div class="gap-chart">
+        <h3>What SMEs Value Most <span class="tag tag-sme">SME View</span></h3>
+        <div class="bar-group">
+          <div class="bar-label">Simplified integration &amp; turnkey bundles</div>
+          <div class="bar-track"><div class="bar-fill blue" data-width="88">88%</div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">Real-time performance visibility</div>
+          <div class="bar-track"><div class="bar-fill blue" data-width="80">80%</div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">Managed security with ROI proof</div>
+          <div class="bar-track"><div class="bar-fill blue" data-width="82">82%</div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">Outcome-based pricing models</div>
+          <div class="bar-track"><div class="bar-fill blue" data-width="72">72%</div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">AI-enabled assurance capabilities</div>
+          <div class="bar-track"><div class="bar-fill blue" data-width="83">83%</div></div>
+        </div>
+      </div>
+      <div class="gap-chart">
+        <h3>What CSPs Prioritize <span class="tag tag-csp">CSP View</span></h3>
+        <div class="bar-group">
+          <div class="bar-label">Mobile connectivity revenue</div>
+          <div class="bar-track"><div class="bar-fill red" data-width="50">50%</div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">Fixed connectivity revenue</div>
+          <div class="bar-track"><div class="bar-fill red" data-width="19">19%</div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">Adding new product SKUs</div>
+          <div class="bar-track"><div class="bar-fill red" data-width="65">65%</div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">Cost sensitivity assumptions</div>
+          <div class="bar-track"><div class="bar-fill red" data-width="70">70%</div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">Turnkey solution development</div>
+          <div class="bar-track"><div class="bar-fill red" data-width="28">28%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3 STRATEGIC IMPERATIVES ========== -->
+<section class="section section-dark" id="imperatives">
+  <div class="container">
+    <div class="section-header center fade-in">
+      <div class="overline">Strategic Imperatives</div>
+      <h2>Three Moves That Change the Game</h2>
+      <p>The report identifies three strategic shifts CSPs must make to capture the SME opportunity.</p>
+    </div>
+    <div class="imperatives-tabs" id="impTabs">
+      <button class="imp-tab active" data-tab="0">
+        <span class="tab-num">01</span>
+        Simplify Integration
+      </button>
+      <button class="imp-tab" data-tab="1">
+        <span class="tab-num">02</span>
+        Monetize Reliability
+      </button>
+      <button class="imp-tab" data-tab="2">
+        <span class="tab-num">03</span>
+        AI-Enabled Security
+      </button>
+    </div>
+
+    <div class="imp-panel active" id="panel-0">
+      <div class="imp-panel-main">
+        <h3>Simplify Integration to Reduce Operational Friction</h3>
+        <p>SMEs trust their telco provider, but that trust doesn't translate to adoption. Why? CSPs overemphasize cost sensitivity while underestimating SME concerns about <strong>operational risk</strong>.</p>
+        <p>The answer isn't more products &mdash; it's <strong>simplification</strong>. Turnkey digital bundles that address compliance, operational efficiency, and measurable business outcomes.</p>
+        <ul class="key-findings">
+          <li>SMEs would pay 34% more for bundles that reduce manual effort</li>
+          <li>CSPs focus on adding products; SMEs want fewer, better-integrated solutions</li>
+          <li>Partnerships with trusted platforms reduce integration complexity</li>
+          <li>Trial/pilot programs before full commitment lower adoption barriers</li>
+        </ul>
+      </div>
+      <div class="imp-panel-sidebar">
+        <div class="imp-insight-card">
+          <div class="insight-stat">34%</div>
+          <div class="insight-text">Premium SMEs will pay for turnkey digital bundles</div>
+        </div>
+        <div class="imp-insight-card">
+          <div class="insight-stat">~50%</div>
+          <div class="insight-text">of SMEs say current SLAs lack ROI visibility</div>
+        </div>
+        <div class="imp-insight-card">
+          <div class="insight-stat">#1</div>
+          <div class="insight-text">SME priority: CSP partnerships with trusted vendors</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="imp-panel" id="panel-1">
+      <div class="imp-panel-main">
+        <h3>Make Reliability Visible and Monetizable</h3>
+        <p>Reliability only creates value when SMEs can <strong>measure and understand</strong> it. Static SLAs that sit in a drawer don't build confidence or justify premium pricing.</p>
+        <p>CSPs must transform from "we promise uptime" to "here's exactly how your network performance impacts your revenue."</p>
+        <ul class="key-findings">
+          <li>80% say proactive performance visibility would increase trust</li>
+          <li>Real-time dashboards translating tech metrics to business impact</li>
+          <li>Predictive assurance catching issues before SMEs notice</li>
+          <li>ROI-focused SLAs that prove value in business terms</li>
+        </ul>
+      </div>
+      <div class="imp-panel-sidebar">
+        <div class="imp-insight-card">
+          <div class="insight-stat">80%</div>
+          <div class="insight-text">Say proactive visibility would increase trust and adoption</div>
+        </div>
+        <div class="imp-insight-card">
+          <div class="insight-stat">83%</div>
+          <div class="insight-text">Want AI-enabled assurance capabilities from their CSP</div>
+        </div>
+        <div class="imp-insight-card">
+          <div class="insight-stat">~50%</div>
+          <div class="insight-text">Say their current SLAs lack any ROI visibility</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="imp-panel" id="panel-2">
+      <div class="imp-panel-main">
+        <h3>Shift Toward AI-Enabled, Managed Protection</h3>
+        <p>82% of SMEs faced a cyberattack last year, yet they rely on IT/cloud providers <strong>nearly twice as often</strong> as their telco for security. That's a massive gap.</p>
+        <p>CSPs can capture this with AI-enabled managed security bundles: continuous monitoring, transparent threat reporting, and demonstrated risk reduction.</p>
+        <ul class="key-findings">
+          <li>SMEs will pay 30% more for AI-managed security bundles</li>
+          <li>Accountability and visibility in security outcomes are top priorities</li>
+          <li>Continuous AI-enabled monitoring, not point-in-time scanning</li>
+          <li>Clear ROI: demonstrating risk reduction in business terms</li>
+        </ul>
+      </div>
+      <div class="imp-panel-sidebar">
+        <div class="imp-insight-card">
+          <div class="insight-stat">82%</div>
+          <div class="insight-text">of SMEs experienced a cyberattack in the past year</div>
+        </div>
+        <div class="imp-insight-card">
+          <div class="insight-stat">30%</div>
+          <div class="insight-text">Premium for AI-enabled, managed security bundles</div>
+        </div>
+        <div class="imp-insight-card">
+          <div class="insight-stat">2x</div>
+          <div class="insight-text">SMEs choose IT/cloud providers over CSPs for security today</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONVERSATION STARTERS ========== -->
+<section class="section section-gray" id="conversations">
+  <div class="container">
+    <div class="section-header center fade-in">
+      <div class="overline">Your Talk Tracks</div>
+      <h2>Conversation Starters for Telco Executives</h2>
+      <p>Click each card to reveal a ready-to-use talk track backed by the report data.</p>
+    </div>
+    <div class="convo-grid">
+      <div class="convo-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="convo-card-inner">
+          <div class="convo-front">
+            <div class="convo-icon">&#128176;</div>
+            <div>
+              <h3>The Revenue Ceiling Problem</h3>
+              <p style="color:var(--rh-gray-500); font-size:0.9rem; margin-top:8px;">Why connectivity-only revenue is hitting a wall</p>
+            </div>
+            <div class="flip-hint">&#8635; Click to flip</div>
+          </div>
+          <div class="convo-back">
+            <h4>Talk Track</h4>
+            <p>"Your SME customers trust you &mdash; 90% of firms globally are SMEs, and IT spending is heading to $1.1T by 2030. But right now, 50% of CSP revenue still comes from mobile connectivity. The report shows SMEs will pay 34% more for turnkey bundles. The question isn't whether to expand &mdash; it's how fast you can get there."</p>
+            <div class="back-hint">&#8635; Click to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="convo-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="convo-card-inner">
+          <div class="convo-front">
+            <div class="convo-icon">&#128737;</div>
+            <div>
+              <h3>The Security Blind Spot</h3>
+              <p style="color:var(--rh-gray-500); font-size:0.9rem; margin-top:8px;">Why SMEs aren't buying security from their telco</p>
+            </div>
+            <div class="flip-hint">&#8635; Click to flip</div>
+          </div>
+          <div class="convo-back">
+            <h4>Talk Track</h4>
+            <p>"82% of SMEs got hit by a cyberattack last year, and they're paying for security &mdash; just not from you. They go to IT/cloud providers 2x more often. They'll pay 30% more for AI-managed security from a CSP. This is your market to lose. Red Hat's platform can help you build and deploy these managed services at scale."</p>
+            <div class="back-hint">&#8635; Click to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="convo-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="convo-card-inner">
+          <div class="convo-front">
+            <div class="convo-icon">&#128202;</div>
+            <div>
+              <h3>The Visibility Imperative</h3>
+              <p style="color:var(--rh-gray-500); font-size:0.9rem; margin-top:8px;">Why static SLAs are holding back growth</p>
+            </div>
+            <div class="flip-hint">&#8635; Click to flip</div>
+          </div>
+          <div class="convo-back">
+            <h4>Talk Track</h4>
+            <p>"80% of SMEs say proactive visibility into performance would increase trust and adoption. But nearly half say their current SLAs lack any ROI visibility. Imagine giving every SME customer a real-time dashboard showing how your network drives their revenue. That's a monetizable differentiator &mdash; and Red Hat's observability stack makes it possible."</p>
+            <div class="back-hint">&#8635; Click to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="convo-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="convo-card-inner">
+          <div class="convo-front">
+            <div class="convo-icon">&#129302;</div>
+            <div>
+              <h3>The AI Readiness Play</h3>
+              <p style="color:var(--rh-gray-500); font-size:0.9rem; margin-top:8px;">Why 83% of SMEs want AI-enabled services from CSPs</p>
+            </div>
+            <div class="flip-hint">&#8635; Click to flip</div>
+          </div>
+          <div class="convo-back">
+            <h4>Talk Track</h4>
+            <p>"83% of SMEs want AI-enabled assurance from their telco. They want predictive, not reactive. Red Hat OpenShift AI and our automation platform give you the foundation to deliver AI-powered services at scale &mdash; from intelligent network assurance to automated threat detection. First-mover advantage here is real."</p>
+            <div class="back-hint">&#8635; Click to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="convo-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="convo-card-inner">
+          <div class="convo-front">
+            <div class="convo-icon">&#128295;</div>
+            <div>
+              <h3>The Simplification Advantage</h3>
+              <p style="color:var(--rh-gray-500); font-size:0.9rem; margin-top:8px;">Why fewer, better-integrated products win</p>
+            </div>
+            <div class="flip-hint">&#8635; Click to flip</div>
+          </div>
+          <div class="convo-back">
+            <h4>Talk Track</h4>
+            <p>"SMEs don't want more products &mdash; they want less friction. The report shows the #1 thing driving adoption is partnerships with trusted platforms. Red Hat provides the integration layer that lets you bundle connectivity, security, and cloud services into one simple offering. Simplification is the new competitive moat."</p>
+            <div class="back-hint">&#8635; Click to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="convo-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="convo-card-inner">
+          <div class="convo-front">
+            <div class="convo-icon">&#127919;</div>
+            <div>
+              <h3>The Outcome-Based Pivot</h3>
+              <p style="color:var(--rh-gray-500); font-size:0.9rem; margin-top:8px;">Aligning CSP success with SME business results</p>
+            </div>
+            <div class="flip-hint">&#8635; Click to flip</div>
+          </div>
+          <div class="convo-back">
+            <h4>Talk Track</h4>
+            <p>"SMEs want pricing aligned to outcomes, not just data plans. The shift from selling connectivity to selling business results requires a platform that can measure, automate, and prove value. Red Hat's hybrid cloud and automation portfolio is purpose-built for this &mdash; helping you create outcome-based offerings that grow with your customers."</p>
+            <div class="back-hint">&#8635; Click to flip back</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== QUIZ ========== -->
+<section class="section" id="quiz">
+  <div class="container">
+    <div class="section-header center fade-in">
+      <div class="overline">Test Your Knowledge</div>
+      <h2>How Well Do You Know the SME Opportunity?</h2>
+      <p>Take this quick quiz to make sure you're ready for your next telco executive conversation.</p>
+    </div>
+    <div class="quiz-container fade-in" id="quizContainer">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div id="quizBody">
+        <div class="quiz-question-num" id="qNum">Question 1 of 7</div>
+        <div class="quiz-question" id="qText"></div>
+        <div class="quiz-options" id="qOptions"></div>
+        <div class="quiz-feedback" id="qFeedback"></div>
+        <button class="quiz-btn" id="qNext" onclick="nextQuestion()">Next Question &rarr;</button>
+      </div>
+      <div class="quiz-results" id="quizResults">
+        <div class="score" id="finalScore">0/7</div>
+        <div class="score-text" id="scoreText"></div>
+        <button class="quiz-btn show" onclick="restartQuiz()">Try Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RED HAT VALUE ========== -->
+<section class="section section-dark" id="redhat">
+  <div class="container">
+    <div class="section-header center fade-in">
+      <div class="overline">The Red Hat Advantage</div>
+      <h2>How Red Hat Powers the SME Growth Play</h2>
+      <p>Every imperative in this report maps directly to Red Hat's portfolio. Here's how to position it.</p>
+    </div>
+    <div class="value-grid">
+      <div class="value-card fade-in">
+        <div class="v-icon">&#9881;</div>
+        <h3>Red Hat OpenShift</h3>
+        <p>The platform for building and deploying turnkey digital service bundles at scale. Enables CSPs to move from selling products to delivering integrated solutions.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="v-icon">&#128640;</div>
+        <h3>Red Hat Ansible Automation</h3>
+        <p>Automates service delivery, reduces operational friction, and enables the simplification SMEs are demanding. Turn weeks of integration into hours.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="v-icon">&#129302;</div>
+        <h3>Red Hat OpenShift AI</h3>
+        <p>Powers the AI-enabled assurance and managed security capabilities that 83% of SMEs want. From predictive maintenance to intelligent threat detection.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="v-icon">&#128065;</div>
+        <h3>Observability &amp; Monitoring</h3>
+        <p>Delivers the real-time visibility and ROI dashboards that 80% of SMEs say would increase trust. Makes reliability visible and monetizable.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="v-icon">&#128274;</div>
+        <h3>Advanced Cluster Security</h3>
+        <p>Enables the managed security services SMEs will pay 30% more for. Continuous, AI-enabled protection built into the platform &mdash; not bolted on.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="v-icon">&#9729;</div>
+        <h3>Hybrid Cloud Foundation</h3>
+        <p>Gives CSPs the flexibility to deliver services across any infrastructure. Open standards mean no vendor lock-in &mdash; a key differentiator in the SME market.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SOURCE ========== -->
+<div class="source-bar">
+  <div class="container">
+    Based on: "From connectivity provider to growth partner" &mdash; IBM Institute for Business Value &amp; GSMA Intelligence (Feb 2025) &bull;
+    <a href="https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/telcos-sme-opportunity" target="_blank">View Full Report</a>
+  </div>
+</div>
+
+<!-- ========== FLOATING CTA ========== -->
+<div class="floating-cta" id="floatingCta" onclick="document.getElementById('conversations').scrollIntoView({behavior:'smooth'})">
+  &#128172; Get Talk Tracks
+</div>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+// ===========================================
+// SCROLL ANIMATIONS
+// ===========================================
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate bars when visible
+      entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+        setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 300);
+      });
+    }
+  });
+}, observerOptions);
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ===========================================
+// HERO COUNTER ANIMATION
+// ===========================================
+function animateCounters() {
+  document.querySelectorAll('.hero-stat .number').forEach(el => {
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const decimals = parseInt(el.dataset.decimals) || 0;
+    const duration = 2000;
+    const start = performance.now();
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = eased * target;
+      el.textContent = (suffix === 'T' ? '$' : '') + current.toFixed(decimals) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  });
+}
+
+const heroObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) { animateCounters(); heroObserver.disconnect(); }
+}, { threshold: 0.3 });
+heroObserver.observe(document.querySelector('.hero'));
+
+// ===========================================
+// IMPERATIVE TABS
+// ===========================================
+document.getElementById('impTabs').addEventListener('click', e => {
+  const tab = e.target.closest('.imp-tab');
+  if (!tab) return;
+  document.querySelectorAll('.imp-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.imp-panel').forEach(p => p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+});
+
+// ===========================================
+// FLOATING CTA VISIBILITY
+// ===========================================
+window.addEventListener('scroll', () => {
+  const cta = document.getElementById('floatingCta');
+  cta.classList.toggle('visible', window.scrollY > 600);
+});
+
+// ===========================================
+// ACTIVE NAV LINK
+// ===========================================
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    if (window.scrollY >= section.offsetTop - 200) current = section.id;
+  });
+  document.querySelectorAll('.topnav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// ===========================================
+// QUIZ ENGINE
+// ===========================================
+const quizData = [
+  {
+    q: "How much more per month would SMEs pay for turnkey digital bundles?",
+    opts: ["15% more", "25% more", "34% more", "50% more"],
+    correct: 2,
+    explain: "The report found SMEs would pay 34% more per month for turnkey digital bundles that reduce manual effort and drive business outcomes."
+  },
+  {
+    q: "What percentage of SMEs experienced a cyberattack in the past year?",
+    opts: ["45%", "62%", "75%", "82%"],
+    correct: 3,
+    explain: "A striking 82% of SMEs experienced a cyberattack, yet they turn to IT/cloud providers nearly twice as often as CSPs for security solutions."
+  },
+  {
+    q: "What is the projected SME IT spending by 2030?",
+    opts: ["USD 500 billion", "USD 800 billion", "USD 1.1 trillion", "USD 2 trillion"],
+    correct: 2,
+    explain: "SME IT spending is projected to reach USD 1.1 trillion by 2030, representing a massive addressable market for CSPs."
+  },
+  {
+    q: "What do SMEs prioritize MOST when choosing expanded digital services from a CSP?",
+    opts: ["Lowest price", "Partnerships with trusted platforms", "Brand reputation", "Local presence"],
+    correct: 1,
+    explain: "The #1 factor driving SME adoption is CSP partnerships with trusted platforms and vendors \u2014 not price. Simplification and trust matter more."
+  },
+  {
+    q: "What percentage of CSP revenue is STILL expected from mobile connectivity in 2028?",
+    opts: ["25%", "35%", "50%", "65%"],
+    correct: 2,
+    explain: "CSPs expect 50% of revenue from mobile connectivity and 19% from fixed connectivity in 2028 \u2014 showing slow diversification."
+  },
+  {
+    q: "What percentage of SMEs say proactive visibility would increase trust and adoption?",
+    opts: ["55%", "67%", "80%", "92%"],
+    correct: 2,
+    explain: "80% of SMEs said proactive visibility into performance would increase trust and adoption of their CSP's services."
+  },
+  {
+    q: "How many countries were surveyed for this research?",
+    opts: ["10 countries", "15 countries", "22 countries", "30 countries"],
+    correct: 2,
+    explain: "The research surveyed 800 SMEs and 200 telecom providers across 22 countries, making it one of the most comprehensive studies on this topic."
+  }
+];
+
+let currentQ = 0, score = 0, answered = false;
+
+function initQuiz() {
+  const progress = document.getElementById('quizProgress');
+  progress.innerHTML = quizData.map((_, i) => `<div class="quiz-dot" id="dot-${i}"></div>`).join('');
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  const q = quizData[currentQ];
+  document.getElementById('qNum').textContent = `Question ${currentQ + 1} of ${quizData.length}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qFeedback').className = 'quiz-feedback';
+  document.getElementById('qFeedback').textContent = '';
+  document.getElementById('qNext').className = 'quiz-btn';
+
+  const opts = document.getElementById('qOptions');
+  const letters = ['A', 'B', 'C', 'D'];
+  opts.innerHTML = q.opts.map((opt, i) =>
+    `<div class="quiz-option" onclick="selectAnswer(${i})">
+      <span class="opt-letter">${letters[i]}</span>
+      <span>${opt}</span>
+    </div>`
+  ).join('');
+
+  document.querySelectorAll('.quiz-dot').forEach((dot, i) => {
+    dot.className = 'quiz-dot' + (i < currentQ ? ' done' : i === currentQ ? ' current' : '');
+  });
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[currentQ];
+  const options = document.querySelectorAll('.quiz-option');
+  const feedback = document.getElementById('qFeedback');
+
+  options[idx].classList.add(idx === q.correct ? 'correct' : 'wrong');
+  if (idx !== q.correct) options[q.correct].classList.add('correct');
+
+  if (idx === q.correct) {
+    score++;
+    feedback.className = 'quiz-feedback correct show';
+    feedback.textContent = '✓ Correct! ' + q.explain;
+  } else {
+    feedback.className = 'quiz-feedback wrong show';
+    feedback.textContent = '✗ Not quite. ' + q.explain;
+  }
+
+  document.getElementById('qNext').className = 'quiz-btn show';
+  document.getElementById('qNext').textContent = currentQ < quizData.length - 1 ? 'Next Question →' : 'See Results';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= quizData.length) {
+    document.getElementById('quizBody').style.display = 'none';
+    const results = document.getElementById('quizResults');
+    results.className = 'quiz-results show';
+    document.getElementById('finalScore').textContent = `${score}/${quizData.length}`;
+    const pct = (score / quizData.length) * 100;
+    let msg = pct === 100 ? "Perfect! You're ready to own the conversation."
+            : pct >= 70 ? "Strong showing! You'll walk in with confidence."
+            : pct >= 40 ? "Decent start. Review the imperatives section above."
+            : "Time to scroll up and study! The data will make your conversations powerful.";
+    document.getElementById('scoreText').textContent = msg;
+  } else {
+    showQuestion();
+  }
+}
+
+function restartQuiz() {
+  currentQ = 0; score = 0;
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizResults').className = 'quiz-results';
+  initQuiz();
+}
+
+initQuiz();
+</script>
+</body>
+</html>
